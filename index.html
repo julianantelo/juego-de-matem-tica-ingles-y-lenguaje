@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Aprendizaje Divertido</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #f7fafc, #edf2f7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .math-game {
+            border-color: #48bb78;
+        }
+
+        .english-game {
+            border-color: #4299e1;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0fff4;
+            border-radius: 10px;
+            border: 2px solid #68d391;
+        }
+
+        .english-question {
+            background: #ebf8ff;
+            border-color: #63b3ed;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .math-btn {
+            background: #68d391;
+            color: white;
+        }
+
+        .math-btn:hover {
+            background: #48bb78;
+            transform: scale(1.05);
+        }
+
+        .english-btn {
+            background: #63b3ed;
+            color: white;
+        }
+
+        .english-btn:hover {
+            background: #4299e1;
+            transform: scale(1.05);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 15px 0;
+            padding: 10px;
+            background: #fff5b4;
+            border-radius: 8px;
+            border: 2px solid #f6e05e;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.4rem;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .correct {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #68d391;
+        }
+
+        .incorrect {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #fc8181;
+        }
+
+        .new-game-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: #805ad5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .new-game-btn:hover {
+            background: #6b46c1;
+            transform: scale(1.05);
+        }
+
+        .animal-image {
+            font-size: 4rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Centro de Aprendizaje Divertido 🎮</h1>
+            <p style="font-size: 1.2rem; color: #666;">¡Aprende matemáticas e inglés jugando!</p>
+        </div>
+
+        <div class="games-grid">
+            <!-- Juego de Matemáticas -->
+            <div class="game-card math-game">
+                <h2 class="game-title">🔢 Matemáticas Divertidas</h2>
+                <div class="score">
+                    Puntos: <span id="mathScore">0</span> 🌟
+                </div>
+                <div id="mathQuestion" class="question">
+                    ¿Cuánto es 2 + 3?
+                </div>
+                <div class="options">
+                    <button class="option-btn math-btn" onclick="checkMathAnswer(4)">4</button>
+                    <button class="option-btn math-btn" onclick="checkMathAnswer(5)">5</button>
+                    <button class="option-btn math-btn" onclick="checkMathAnswer(6)">6</button>
+                    <button class="option-btn math-btn" onclick="checkMathAnswer(7)">7</button>
+                </div>
+                <div id="mathFeedback" class="feedback" style="display: none;"></div>
+                <button class="new-game-btn" onclick="newMathQuestion()">Nueva Pregunta 🎲</button>
+            </div>
+
+            <!-- Juego de Inglés -->
+            <div class="game-card english-game">
+                <h2 class="game-title">🇬🇧 Aprende Inglés</h2>
+                <div class="score">
+                    Puntos: <span id="englishScore">0</span> 🌟
+                </div>
+                <div id="animalImage" class="animal-image">🐱</div>
+                <div id="englishQuestion" class="question english-question">
+                    ¿Cómo se dice este animal en inglés?
+                </div>
+                <div class="options">
+                    <button class="option-btn english-btn" onclick="checkEnglishAnswer('cat')">Cat</button>
+                    <button class="option-btn english-btn" onclick="checkEnglishAnswer('dog')">Dog</button>
+                    <button class="option-btn english-btn" onclick="checkEnglishAnswer('bird')">Bird</button>
+                    <button class="option-btn english-btn" onclick="checkEnglishAnswer('fish')">Fish</button>
+                </div>
+                <div id="englishFeedback" class="feedback" style="display: none;"></div>
+                <button class="new-game-btn" onclick="newEnglishQuestion()">Nueva Pregunta 🎲</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables del juego
+        let mathScore = 0;
+        let englishScore = 0;
+        let currentMathAnswer = 5;
+        let currentEnglishAnswer = 'cat';
+
+        // Datos para los juegos
+        const animals = [
+            { emoji: '🐱', name: 'cat', spanish: 'gato' },
+            { emoji: '🐶', name: 'dog', spanish: 'perro' },
+            { emoji: '🐦', name: 'bird', spanish: 'pájaro' },
+            { emoji: '🐠', name: 'fish', spanish: 'pez' },
+            { emoji: '🐰', name: 'rabbit', spanish: 'conejo' },
+            { emoji: '🐸', name: 'frog', spanish: 'rana' },
+            { emoji: '🦆', name: 'duck', spanish: 'pato' },
+            { emoji: '🐷', name: 'pig', spanish: 'cerdo' }
+        ];
+
+        // Función para generar problemas de matemáticas
+        function generateMathProblem() {
+            const operations = ['+', '-'];
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            
+            let num1, num2, answer;
+            
+            if (operation === '+') {
+                num1 = Math.floor(Math.random() * 10) + 1;
+                num2 = Math.floor(Math.random() * 10) + 1;
+                answer = num1 + num2;
+            } else {
+                num1 = Math.floor(Math.random() * 15) + 5;
+                num2 = Math.floor(Math.random() * num1) + 1;
+                answer = num1 - num2;
+            }
+            
+            return {
+                question: `¿Cuánto es ${num1} ${operation} ${num2}?`,
+                answer: answer
+            };
+        }
+
+        // Función para generar opciones de respuesta para matemáticas
+        function generateMathOptions(correctAnswer) {
+            const options = [correctAnswer];
+            
+            while (options.length < 4) {
+                const wrongAnswer = correctAnswer + Math.floor(Math.random() * 6) - 3;
+                if (wrongAnswer > 0 && !options.includes(wrongAnswer)) {
+                    options.push(wrongAnswer);
+                }
+            }
+            
+            // Mezclar las opciones
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            
+            return options;
+        }
+
+        // Función para nueva pregunta de matemáticas
+        function newMathQuestion() {
+            const problem = generateMathProblem();
+            currentMathAnswer = problem.answer;
+            
+            document.getElementById('mathQuestion').textContent = problem.question;
+            document.getElementById('mathFeedback').style.display = 'none';
+            
+            const options = generateMathOptions(problem.answer);
+            const buttons = document.querySelectorAll('.math-btn');
+            
+            buttons.forEach((button, index) => {
+                button.textContent = options[index];
+                button.onclick = () => checkMathAnswer(options[index]);
+            });
+        }
+
+        // Función para verificar respuesta de matemáticas
+        function checkMathAnswer(selectedAnswer) {
+            const feedback = document.getElementById('mathFeedback');
+            
+            if (selectedAnswer === currentMathAnswer) {
+                mathScore += 10;
+                document.getElementById('mathScore').textContent = mathScore;
+                feedback.textContent = '¡Excelente! 🎉 ¡Respuesta correcta!';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = `¡Inténtalo de nuevo! La respuesta correcta es ${currentMathAnswer} 🤔`;
+                feedback.className = 'feedback incorrect';
+            }
+            
+            feedback.style.display = 'block';
+            setTimeout(() => {
+                newMathQuestion();
+            }, 2000);
+        }
+
+        // Función para nueva pregunta de inglés
+        function newEnglishQuestion() {
+            const randomAnimal = animals[Math.floor(Math.random() * animals.length)];
+            currentEnglishAnswer = randomAnimal.name;
+            
+            document.getElementById('animalImage').textContent = randomAnimal.emoji;
+            document.getElementById('englishQuestion').textContent = '¿Cómo se dice este animal en inglés?';
+            document.getElementById('englishFeedback').style.display = 'none';
+            
+            // Generar opciones (incluyendo la correcta y 3 incorrectas)
+            const options = [randomAnimal.name];
+            const otherAnimals = animals.filter(animal => animal.name !== randomAnimal.name);
+            
+            while (options.length < 4) {
+                const randomOther = otherAnimals[Math.floor(Math.random() * otherAnimals.length)];
+                if (!options.includes(randomOther.name)) {
+                    options.push(randomOther.name);
+                }
+            }
+            
+            // Mezclar opciones
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            
+            const buttons = document.querySelectorAll('.english-btn');
+            buttons.forEach((button, index) => {
+                button.textContent = options[index].charAt(0).toUpperCase() + options[index].slice(1);
+                button.onclick = () => checkEnglishAnswer(options[index]);
+            });
+        }
+
+        // Función para verificar respuesta de inglés
+        function checkEnglishAnswer(selectedAnswer) {
+            const feedback = document.getElementById('englishFeedback');
+            
+            if (selectedAnswer === currentEnglishAnswer) {
+                englishScore += 10;
+                document.getElementById('englishScore').textContent = englishScore;
+                feedback.textContent = '¡Fantástico! 🎉 ¡Respuesta correcta!';
+                feedback.className = 'feedback correct';
+            } else {
+                const correctAnimal = animals.find(animal => animal.name === currentEnglishAnswer);
+                feedback.textContent = `¡Inténtalo de nuevo! Es "${correctAnimal.name}" (${correctAnimal.spanish}) 🤔`;
+                feedback.className = 'feedback incorrect';
+            }
+            
+            feedback.style.display = 'block';
+            setTimeout(() => {
+                newEnglishQuestion();
+            }, 2000);
+        }
+
+        // Inicializar juegos al cargar la página
+        window.onload = function() {
+            newMathQuestion();
+            newEnglishQuestion();
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986b40dad25fb4cb',t:'MTc1OTE0NjUyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
